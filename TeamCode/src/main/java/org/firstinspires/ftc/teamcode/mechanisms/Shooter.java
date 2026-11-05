@@ -10,8 +10,8 @@ public class Shooter {
         launcher = hwMap.get(DcMotor.class, "launcherMotor1");
     }
 
-    public void launch(boolean y){
-        if (y){
+    public void launch(boolean shoot){
+        if (shoot){
             launcher.setPower(1.0);
         }
         else {
