@@ -12,7 +12,7 @@ public class Shooter {
 
     public void launch(boolean shoot){
         if (shoot){
-            launcher.setPower(1.0);
+            launcher.setPower(0.64);
         }
         else {
             launcher.setPower(0.0);
