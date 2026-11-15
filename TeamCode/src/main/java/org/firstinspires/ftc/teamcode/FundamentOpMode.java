@@ -1,7 +1,10 @@
 package org.firstinspires.ftc.teamcode;
 
+import android.util.Log;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.sun.source.doctree.StartElementTree;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.MecanumDrive;
@@ -16,8 +19,6 @@ public class FundamentOpMode extends OpMode {
     double forward, strafe, yaw;
 
 //   Turret
-    Turret turret = new Turret();
-    double hivePos;
 
     Intake intake = new Intake();
     boolean leftTrig;
@@ -26,11 +27,11 @@ public class FundamentOpMode extends OpMode {
 //    Launcher
     Shooter shooter = new Shooter();
     boolean rightTrig;
+    double power;
 
     @Override
     public void init() {
         mecDrive.init(hardwareMap);
-        turret.init(hardwareMap);
         intake.init(hardwareMap);
         shooter.init(hardwareMap);
 
@@ -48,15 +49,6 @@ public class FundamentOpMode extends OpMode {
         mecDrive.drive(forward, strafe, yaw, 1);
 
 //       turret
-        if (gamepad2.right_bumper) {
-            hivePos = -90;
-            telemetry.addData("hivePos", "right");
-        }
-        else if (gamepad2.left_bumper) {
-            hivePos = 90;
-            telemetry.addData("hivePos", "left");
-        }
-        turret.setServoPos(hivePos);
 
 //        intake
         leftTrig = gamepad1.left_trigger_pressed;
@@ -65,6 +57,9 @@ public class FundamentOpMode extends OpMode {
 
 //        Shooter
         rightTrig = gamepad1.right_trigger_pressed;
-        shooter.launch(rightTrig);
+        power = 0.7;
+        shooter.launch(rightTrig, power);
+
+
     }
 }
