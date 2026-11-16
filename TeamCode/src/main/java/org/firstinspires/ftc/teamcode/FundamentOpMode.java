@@ -57,7 +57,7 @@ public class FundamentOpMode extends OpMode {
 
 //        Shooter
         rightTrig = gamepad1.right_trigger_pressed;
-        power = 0.7;
+        power = 0.64;
         shooter.launch(rightTrig, power);
 
 

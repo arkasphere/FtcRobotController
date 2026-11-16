@@ -13,6 +13,8 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
+import com.pedropathing.controllers.Controller;
+
 public class Constants {
 
     public static Follower create(HardwareMap hardwareMap) {
@@ -45,7 +47,10 @@ public class Constants {
 
         // 3. Algorithm Config
         ForesightConfig foresightConfig = new ForesightConfig(c -> {
-            // Tuning parameters generated from running ForesightTuner
+            c.headingFeedback.set(Controller.pid(1.5, 0.0, 0.05));
+            c.headingStaticFF.set(Controller.zero);
+            c.forwardTranslational.set(Controller.pid(0.1, 0.0, 0.01));
+            c.strafeTranslational.set(Controller.pid(0.1, 0.0, 0.01));
         });
         Foresight algorithm = new Foresight(foresightConfig);
 
