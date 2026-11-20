@@ -47,9 +47,9 @@ public class Constants {
 
         Mecanum drivetrain = new Mecanum(hardwareMap, drivetrainConfig);
 
-        // 2. Localizer Config (Example: Pinpoint)
+        // 2. Localizer Config (Pinpoint)
         PinpointConfig localizerConfig = new PinpointConfig(c -> {
-            c.name.set("odometryPod");
+            c.name.set("pinpoint");
             c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
             c.xPodOffset.set(5.0);
             c.yPodOffset.set(3.3);
@@ -70,7 +70,7 @@ public class Constants {
             c.coast.set(Controller.pid(0.05, 0.0, 0.005));
 
             // Velocities, Speed Cap & Decelerations
-            c.maxPathSpeed.set(0.5);
+            c.maxPathSpeed.set(0.1);
             c.maxAchievableForwardVelocity.set(60.0);
             c.maxAchievableStrafeVelocity.set(50.0);
             c.naturalForwardDeceleration.set(100.0);

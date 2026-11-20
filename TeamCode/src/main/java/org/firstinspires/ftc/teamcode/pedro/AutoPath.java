@@ -9,9 +9,10 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
+import com.qualcomm.robotcore.hardware.IMU;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
 public class AutoPath extends LinearOpMode {
@@ -20,10 +21,10 @@ public class AutoPath extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(7.6624, 103.4906, 0);
-    private final Pose path1 = poseFactory.of(34.5238, 101.1644, 0);
-    private final Pose point2Start = poseFactory.of(34.5238, 101.1644, 0);
-    private final Pose point2 = poseFactory.of(10.0267, 96.1297, 0);
+    private final Pose start = poseFactory.of(7.6624, 103.0, 0);
+    private final Pose path1 = poseFactory.of(98.0, 103.0, 0);
+    private final Pose point2Start = poseFactory.of(98.0, 103.0, 0);
+    private final Pose point2 = poseFactory.of(7.6624, 103.0, 0);
 
     public Path path1() {
         return Paths.line(start, path1).linear(start, path1);
@@ -50,6 +51,14 @@ public class AutoPath extends LinearOpMode {
     @Override
     public void runOpMode() {
         Scheduler.reset();
+
+        IMU imu = hardwareMap.get(IMU.class, "imu");
+        RevHubOrientationOnRobot orientationOnRobot = new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.UP,
+                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT
+        );
+        imu.initialize(new IMU.Parameters(orientationOnRobot));
+
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
@@ -59,8 +68,6 @@ public class AutoPath extends LinearOpMode {
 
         while (opModeIsActive()) {
             follower.update();
-            Scheduler.execute();
-
             telemetry.addData("x", follower.pose().x());
             telemetry.addData("y", follower.pose().y());
             telemetry.addData("heading", follower.pose().heading());
