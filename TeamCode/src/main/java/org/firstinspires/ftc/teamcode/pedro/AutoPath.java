@@ -12,27 +12,26 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.hardware.IMU;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+import org.firstinspires.ftc.teamcode.FundamentOpMode;
+
+@Autonomous
 public class AutoPath extends LinearOpMode {
 
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(7.6624, 103.0, 0);
-    private final Pose path1 = poseFactory.of(98.0, 103.0, 0);
-    private final Pose point2Start = poseFactory.of(98.0, 103.0, 0);
-    private final Pose point2 = poseFactory.of(7.6624, 103.0, 0);
+    private final Pose park = poseFactory.of(7.7, 103.0, 0);
+    private final Pose end = poseFactory.of(15.0, 103.0, 0);
 
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.line(park, end).linear(park, end);
     }
 
-    public Path path2() {
-        return Paths.line(point2Start, point2).linear(point2Start, point2);
-    }
+//    public Path path2() {
+//        return Paths.line(path1, park).linear(path1, park);
+//    }
 
     public Command follow(Follower follower, Path path) {
         return Command.build()
@@ -43,8 +42,9 @@ public class AutoPath extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1()),
-                follow(follower, path2())
+                follow(follower, path1())
+//                follow(follower, path2())
+
         );
     }
 
@@ -52,15 +52,8 @@ public class AutoPath extends LinearOpMode {
     public void runOpMode() {
         Scheduler.reset();
 
-        IMU imu = hardwareMap.get(IMU.class, "imu");
-        RevHubOrientationOnRobot orientationOnRobot = new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.RIGHT
-        );
-        imu.initialize(new IMU.Parameters(orientationOnRobot));
-
         follower = Constants.create(hardwareMap);
-        follower.setPose(start);
+        follower.setPose(park);
         follower.update();
 
         waitForStart();

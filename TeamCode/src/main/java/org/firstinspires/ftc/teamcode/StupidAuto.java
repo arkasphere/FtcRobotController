@@ -12,6 +12,7 @@ import java.net.ProtocolException;
 import java.security.ProtectionDomain;
 
 @Autonomous
+@Disabled
 public class StupidAuto extends OpMode {
 
 
@@ -24,7 +25,6 @@ public class StupidAuto extends OpMode {
         forward = 1.0;
         strafe = 0.0;
         yaw = 0.0;
-        waitMs(100);
         forward = -1.0;
         waitMs(100);
     }
