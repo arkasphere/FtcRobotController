@@ -27,7 +27,6 @@ public class FundamentOpMode extends OpMode {
 //    Launcher
     Shooter shooter = new Shooter();
     boolean rightTrig;
-    double power;
 
     @Override
     public void init() {
@@ -36,9 +35,10 @@ public class FundamentOpMode extends OpMode {
         shooter.init(hardwareMap);
 
     }
-    @Override
-    public void init_loop() {
 
+    @Override
+        public void init_loop() {
+        shooter.idle();
     }
     @Override
     public void loop() {
@@ -57,8 +57,7 @@ public class FundamentOpMode extends OpMode {
 
 //        Shooter
         rightTrig = gamepad1.right_trigger_pressed;
-        power = 0.64;
-        shooter.launch(rightTrig, power);
+        shooter.launch(rightTrig);
 
 
     }
