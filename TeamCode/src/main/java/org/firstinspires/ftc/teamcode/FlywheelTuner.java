@@ -17,7 +17,7 @@ public class FlywheelTuner extends OpMode {
     public DcMotorEx flyWheel;
 
     public double highVelocity = 1620;
-    public double lowVelocity = 1220d;
+    public double lowVelocity = 1220;
 
     double curTargetVelocity = highVelocity;
 

@@ -21,17 +21,11 @@ public class Shooter {
     }
 
     public void idle() {
-        launcher.setVelocity(3720);
+        launcher.setVelocity(1420);
     }
     public void launch(boolean shoot){
         if (shoot) {
             transfer.setPower(1.0);
-            sleep(25);
-            transfer.setPower(0.0);
-            sleep(50);
-            if (shoot) {
-                if (!shoot);
-            }
             }
         }
     }
