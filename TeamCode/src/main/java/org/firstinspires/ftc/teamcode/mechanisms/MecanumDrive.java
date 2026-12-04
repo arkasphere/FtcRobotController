@@ -67,16 +67,4 @@ public class MecanumDrive {
         rightFront.setPower(maxSpeed * rightFrontPower / maxPower);
         rightRear.setPower(maxSpeed * rightRearPower / maxPower);
     }
-    public void driveFieldRelative(double forward, double strafe, double yaw, double maxSpeed) {
-        double theta = Math.atan2(forward, strafe);
-        double r = Math.hypot(forward, strafe);
-
-        theta = AngleUnit.normalizeRadians(theta -
-                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
-
-        double newForward = r * Math.sin(theta);
-        double newStrafe = r * Math.cos(theta);
-
-        this.drive(newForward, newStrafe, yaw, maxSpeed);
-    }
 }

@@ -14,40 +14,56 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.IMU;
 
+import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+
 @Autonomous(name = "AutoPath", group = "Autonomous")
 public class AutoPath extends LinearOpMode {
 
     private Follower follower;
+    private Shooter shooter = new Shooter();
+    private Intake intake = new Intake();
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose park = poseFactory.of(7.7, 103.0, 0);
-    private final Pose end = poseFactory.of(15.0, 103.6, 0);
+    private final Pose start = poseFactory.of(8.9663, 103.6085, 0);
+    private final Pose shootPoint = poseFactory.of(57.3333, 9.202, 90);
+    private final Pose path1Control = poseFactory.of(19.5176, 23.6798, 0);
+    private final Pose point2Control = poseFactory.of(24.5717, 36.8285, 0);
+    private final Pose end = poseFactory.of(24.5717, 36.8285, 0);
+
 
     public Path path1() {
-        return Paths.line(park, end).linear(park, end);
+        return Paths.curve(start, path1Control, shootPoint).linear(start, shootPoint);
     }
 
     public Path path2() {
-        return Paths.line(end, park).linear(end, park);
+        return Paths.curve(shootPoint, point2Control, end).linear(shootPoint, end);
     }
-
     public Command follow(Follower follower, Path path) {
         return Command.build()
                 .setStart(() -> follower.follow(path))
                 .setDone(() -> !follower.isBusy());
     }
 
-    // Autonomous routine: Drive out (path1) and return back (path2)
+    public Command shootCommand() {
+        return Command.build()
+                .setStart(() -> shooter.launch(true));
+    }
+
+    // Autonomous routine: Drive out (path1), launch ball, and return back (path2)
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
+                shootCommand(),
                 follow(follower, path2())
         );
     }
 
     @Override
     public void runOpMode() {
+        shooter.init(hardwareMap);
+        intake.init(hardwareMap);
         Scheduler.reset();
 
         IMU imu = hardwareMap.get(IMU.class, "imu");
@@ -58,10 +74,11 @@ public class AutoPath extends LinearOpMode {
         imu.initialize(new IMU.Parameters(orientationOnRobot));
 
         follower = Constants.create(hardwareMap);
-        follower.setPose(park);
+        follower.setPose(start);
         follower.update();
 
         waitForStart();
+        intake.setIntake(false);
         schedule(autoRoutine());
 
         while (opModeIsActive()) {

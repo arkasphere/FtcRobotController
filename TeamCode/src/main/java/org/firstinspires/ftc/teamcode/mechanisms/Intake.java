@@ -11,15 +11,10 @@ public class Intake {
         intake = hwMap.get(DcMotor.class, "intakeMotor");
     }
 
-    public void setIntake(boolean forward, boolean backward) {
-        if (forward) {
-            intake.setPower(1.0);
-        }
-        else if (backward) {
-            intake.setPower(-1.0);
-        }
-        else {
-            intake.setPower(0.0);
+    public void setIntake(boolean backward) {
+        intake.setPower(1.0);
+        if (backward) {
+            intake.setPower((-1.0));
         }
     }
 }

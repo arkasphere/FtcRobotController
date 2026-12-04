@@ -21,7 +21,6 @@ public class FundamentOpMode extends OpMode {
 //   Turret
 
     Intake intake = new Intake();
-    boolean leftTrig;
     boolean leftBump;
 
 //    Launcher
@@ -51,9 +50,8 @@ public class FundamentOpMode extends OpMode {
 //       turret
 
 //        intake
-        leftTrig = gamepad1.left_trigger_pressed;
         leftBump = gamepad1.left_bumper;
-        intake.setIntake(leftTrig,leftBump);
+        intake.setIntake(leftBump);
 
 //        Shooter
         rightTrig = gamepad1.right_trigger_pressed;
