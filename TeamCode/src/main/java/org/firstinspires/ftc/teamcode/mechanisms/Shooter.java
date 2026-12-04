@@ -27,5 +27,8 @@ public class Shooter {
         if (shoot) {
             transfer.setPower(1.0);
             }
+        else {
+            transfer.setPower(0.0);
+        }
         }
     }

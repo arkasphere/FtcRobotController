@@ -12,9 +12,7 @@ public class Intake {
     }
 
     public void setIntake(boolean backward) {
-        intake.setPower(1.0);
-        if (backward) {
-            intake.setPower((-1.0));
-        }
+        if (backward) {intake.setPower((-1.0));}
+        else {intake.setPower(1.0);}
     }
 }
