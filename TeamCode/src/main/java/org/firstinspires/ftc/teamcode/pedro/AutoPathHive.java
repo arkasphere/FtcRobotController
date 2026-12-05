@@ -1,14 +1,15 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.groups.Groups.sequential;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -18,7 +19,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 
 @Autonomous(name = "AutoPath", group = "Autonomous")
-public class AutoPath extends LinearOpMode {
+public class AutoPathHive extends LinearOpMode {
 
     private Follower follower;
     private Shooter shooter = new Shooter();
@@ -26,20 +27,14 @@ public class AutoPath extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(8.9663, 103.6085, 0);
-    private final Pose shootPoint = poseFactory.of(57.3333, 9.202, 90);
-    private final Pose path1Control = poseFactory.of(19.5176, 23.6798, 0);
-    private final Pose point2Control = poseFactory.of(24.5717, 36.8285, 0);
-    private final Pose end = poseFactory.of(24.5717, 36.8285, 0);
-
+    private final Pose start = poseFactory.of(57.1582, 9.4002, 90);
+    private final Pose end = poseFactory.of(11.619, 97.6053, 90);
+    private final Pose path1Control = poseFactory.of(19.2536, 27.4819, 0);
 
     public Path path1() {
-        return Paths.curve(start, path1Control, shootPoint).linear(start, shootPoint);
+        return Paths.curve(start, path1Control, end).linear(start, end);
     }
 
-    public Path path2() {
-        return Paths.curve(shootPoint, point2Control, end).linear(shootPoint, end);
-    }
     public Command follow(Follower follower, Path path) {
         return Command.build()
                 .setStart(() -> follower.follow(path))
@@ -53,10 +48,9 @@ public class AutoPath extends LinearOpMode {
 
     // Autonomous routine: Drive out (path1), launch ball, and return back (path2)
     public Command autoRoutine() {
-        return sequential(
-                follow(follower, path1()),
-                shootCommand(),
-                follow(follower, path2())
+        return sequential
+                (shootCommand(),
+                follow(follower, path1())
         );
     }
 

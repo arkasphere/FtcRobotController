@@ -11,7 +11,6 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 @TeleOp
-@Disabled
 public class FlywheelTuner extends OpMode {
 
     public DcMotorEx flyWheel;

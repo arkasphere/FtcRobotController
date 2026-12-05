@@ -16,12 +16,12 @@ public class Shooter {
         transfer = hwMap.get(DcMotor.class, "transferMotor1");
         transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(14.4, 0, 0, 14.1);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(14.8, 0, 0, 13.2);
         launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
     }
 
     public void idle() {
-        launcher.setVelocity(1420);
+        launcher.setVelocity(1320);
     }
     public void launch(boolean shoot){
         if (shoot) {
