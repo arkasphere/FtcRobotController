@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous(name = "AutoPathGarden", group = "Autonomous")
 public class AutoPathGarden extends LinearOpMode {
 
     private Follower follower;
@@ -48,7 +48,8 @@ public class AutoPathGarden extends LinearOpMode {
 
     public Command shootCommand() {
         return Command.build()
-                .setStart(() -> shooter.launch(true));
+                .setStart(() -> shooter.launch(true))
+                .setDone(() -> true);
     }
 
     // Autonomous routine: Drive out (path1), launch ball, and return back (path2)
@@ -79,6 +80,7 @@ public class AutoPathGarden extends LinearOpMode {
 
         waitForStart();
         intake.setIntake(false);
+        shooter.idle();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {

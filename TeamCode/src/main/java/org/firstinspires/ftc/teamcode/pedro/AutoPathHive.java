@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.api.Paths;
@@ -14,11 +16,12 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous(name = "AutoPathHive", group = "Autonomous")
 public class AutoPathHive extends LinearOpMode {
 
     private Follower follower;
@@ -27,12 +30,21 @@ public class AutoPathHive extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(57.1582, 9.4002, 90);
-    private final Pose end = poseFactory.of(11.619, 97.6053, 90);
-    private final Pose path1Control = poseFactory.of(19.2536, 27.4819, 0);
+    private final Pose start = poseFactory.of(59.066, 9.1062, 90);
+    private final Pose path1 = poseFactory.of(59.066, 15.8734, 90);
+    private final Pose point2 = poseFactory.of(27.5681, 46.6939, 135.6399);
+    private final Pose point3 = poseFactory.of(14.335, 92.9468, 105.9659);
 
     public Path path1() {
-        return Paths.curve(start, path1Control, end).linear(start, end);
+        return Paths.line(start, path1).linear(start, path1);
+    }
+
+    public Path path2() {
+        return Paths.line(path1, point2).tangent();
+    }
+
+    public Path path3() {
+        return Paths.line(point2, point3).tangent();
     }
 
     public Command follow(Follower follower, Path path) {
@@ -41,16 +53,21 @@ public class AutoPathHive extends LinearOpMode {
                 .setDone(() -> !follower.isBusy());
     }
 
+    public Command idleCommand() {
+        return Command.build()
+                .setStart(() -> shooter.idle());
+    }
+
     public Command shootCommand() {
         return Command.build()
                 .setStart(() -> shooter.launch(true));
     }
 
-    // Autonomous routine: Drive out (path1), launch ball, and return back (path2)
+    // Autonomous routine: Idle/spin-up, wait 2s, shoot, wait 10s, then drive path1
     public Command autoRoutine() {
-        return sequential
-                (shootCommand(),
-                follow(follower, path1())
+        return sequential(
+                follow(follower, path1()),
+                shootCommand()
         );
     }
 
@@ -70,9 +87,9 @@ public class AutoPathHive extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-
         waitForStart();
         intake.setIntake(false);
+        shooter.idle();
         schedule(autoRoutine());
 
         while (opModeIsActive()) {

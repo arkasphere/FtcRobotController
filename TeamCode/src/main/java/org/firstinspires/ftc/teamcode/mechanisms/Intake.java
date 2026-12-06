@@ -8,11 +8,20 @@ public class Intake {
     private DcMotor intake;
 
     public void init(HardwareMap hwMap) {
-        intake = hwMap.get(DcMotor.class, "intakeMotor");
+        try {
+            intake = hwMap.get(DcMotor.class, "intakeMotor");
+        } catch (Exception e) {
+            intake = null;
+        }
     }
 
     public void setIntake(boolean backward) {
-        if (backward) {intake.setPower((-1.0));}
-        else {intake.setPower(1.0);}
+        if (intake != null) {
+            if (backward) {
+                intake.setPower(-1.0);
+            } else {
+                intake.setPower(1.0);
+            }
+        }
     }
 }
